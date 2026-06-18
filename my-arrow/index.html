@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arrow</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { background: #000; overflow: hidden; }
+
+      #hint {
+        position: fixed;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255,255,255,0.25);
+        font-family: 'SF Mono', monospace;
+        font-size: 12px;
+        letter-spacing: 0.15em;
+        pointer-events: none;
+        transition: opacity 1s;
+      }
+      #hint.hidden { opacity: 0; }
+
+      #click-ripple {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        border: 1.5px solid rgba(255,255,255,0.5);
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+        width: 60px;
+        height: 60px;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@v0.183.0/build/three.webgpu.js",
+          "three/webgpu": "https://cdn.jsdelivr.net/npm/three@v0.183.0/build/three.webgpu.js",
+          "three/tsl": "https://cdn.jsdelivr.net/npm/three@v0.183.0/build/three.tsl.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.183.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="hint">MOVE · CLICK · HOVER</div>
+    <div id="click-ripple"></div>
+    <script type="module" src="index.js"></script>
+  </body>
+</html>
